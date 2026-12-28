@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   reactStrictMode: true,
   env: { NEXT_PUBLIC_BUILD_ID: process.env.NEXT_PUBLIC_BUILD_ID },
-  // Next genera AGENTS.md al detectar un agente de IA en `next dev`; no queremos ese archivo en el repo.
+  // Next agrega su propio bloque a AGENTS.md en `next dev`; el nuestro se escribe a mano.
   agentRules: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
